@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicant's Personal Details</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Georgia&family=Merriweather:wght@400;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="form-card">
+
+            <!-- Watermark Images -->
+            <div class="watermark watermark-lotus-top">&#x1F33C;</div>
+            <div class="watermark watermark-monuments"></div>
+            <div class="watermark watermark-lotus-bottom">&#x1F33C;</div>
+
+            <!-- Header -->
+            <div class="form-header">
+                <h1>Applicant's Personal Details</h1>
+                <div class="header-lotus">🪷</div>
+            </div>
+
+            <form id="personalDetailsForm" novalidate>
+
+                <!-- Enrollment ID -->
+                <div class="form-row">
+                    <label class="field-label">Enrollment ID</label>
+                    <div class="field-input">
+                        <input type="text" id="enrollmentId" class="input-short">
+                    </div>
+                </div>
+
+                <!-- Name of Candidate -->
+                <div class="form-row">
+                    <label class="field-label">Name of the Candidate</label>
+                    <div class="field-input inline-verify">
+                        <input type="text" id="candidateName" class="input-medium">
+                        <button type="button" class="btn-verify" id="verifyEmail">Verify Email Address</button>
+                    </div>
+                </div>
+
+                <!-- Email Address -->
+                <div class="form-row">
+                    <label class="field-label">Email Address</label>
+                    <div class="field-input inline-verify">
+                        <input type="email" id="emailAddress" class="input-medium">
+                        <button type="button" class="btn-verify" id="verifyMobile">Verify Mobile Number</button>
+                    </div>
+                </div>
+
+                <!-- Date of Birth -->
+                <div class="form-row">
+                    <label class="field-label">Date of Birth</label>
+                    <div class="field-input dob-group">
+                        <select id="dobDay" class="select-dob">
+                            <option value="">DD</option>
+                            <!-- Days populated by JS -->
+                        </select>
+                        <select id="dobMonth" class="select-dob-month">
+                            <option value="">Month</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                        <select id="dobYear" class="select-dob">
+                            <option value="">YYYY</option>
+                            <!-- Years populated by JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Gender -->
+                <div class="form-row">
+                    <label class="field-label">Gender</label>
+                    <div class="field-input radio-group">
+                        <label class="radio-label"><input type="radio" name="gender" value="Male"> Male</label>
+                        <label class="radio-label"><input type="radio" name="gender" value="Female"> Female</label>
+                        <label class="radio-label"><input type="radio" name="gender" value="Transgender"> Transgender</label>
+                    </div>
+                </div>
+
+                <!-- Nationality -->
+                <div class="form-row">
+                    <label class="field-label">Nationality</label>
+                    <div class="field-input radio-group">
+                        <label class="radio-label"><input type="radio" name="nationality" value="Indian"> Indian</label>
+                        <label class="radio-label"><input type="radio" name="nationality" value="Other"> Other</label>
+                    </div>
+                </div>
+
+                <!-- Category -->
+                <div class="form-row">
+                    <label class="field-label">Category</label>
+                    <div class="field-input radio-group">
+                        <label class="radio-label"><input type="radio" name="category" value="GEN"> GEN</label>
+                        <label class="radio-label"><input type="radio" name="category" value="OBC"> OBC</label>
+                        <label class="radio-label"><input type="radio" name="category" value="SC"> SC</label>
+                        <label class="radio-label"><input type="radio" name="category" value="ST"> ST</label>
+                    </div>
+                </div>
+
+                <!-- Person with Disability -->
+                <div class="form-row">
+                    <label class="field-label">Person with Disability (PWD)</label>
+                    <div class="field-input radio-group">
+                        <label class="radio-label"><input type="radio" name="pwd" value="Yes"> Yes</label>
+                        <label class="radio-label"><input type="radio" name="pwd" value="No"> No</label>
+                    </div>
+                </div>
+
+                <!-- Dyslexic Candidate -->
+                <div class="form-row">
+                    <label class="field-label">Dyslexic Candidate</label>
+                    <div class="field-input radio-group">
+                        <label class="radio-label"><input type="radio" name="dyslexic" value="Yes"> Yes</label>
+                        <label class="radio-label"><input type="radio" name="dyslexic" value="No"> No</label>
+                    </div>
+                </div>
+
+                <!-- Country of Permanent Residence -->
+                <div class="form-row form-row-full">
+                    <label class="field-label">Country of Permanent Residence</label>
+                    <div class="field-input">
+                        <select id="country" class="select-full">
+                            <option value="">Select Country</option>
+                            <option>India</option>
+                            <option>United States</option>
+                            <option>United Kingdom</option>
+                            <option>Canada</option>
+                            <option>Australia</option>
+                            <option>Germany</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- State -->
+                <div class="form-row form-row-full">
+                    <label class="field-label">State/Union Territory of Permanent Residence</label>
+                    <div class="field-input">
+                        <select id="state" class="select-full">
+                            <option value="">Select State</option>
+                            <option>Andhra Pradesh</option>
+                            <option>Bihar</option>
+                            <option>Delhi</option>
+                            <option>Gujarat</option>
+                            <option>Karnataka</option>
+                            <option>Kerala</option>
+                            <option>Madhya Pradesh</option>
+                            <option>Maharashtra</option>
+                            <option>Punjab</option>
+                            <option>Rajasthan</option>
+                            <option>Tamil Nadu</option>
+                            <option>Telangana</option>
+                            <option>Uttar Pradesh</option>
+                            <option>West Bengal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ID Proof -->
+                <div class="form-row form-row-full">
+                    <label class="field-label">ID Proof</label>
+                    <div class="field-input">
+                        <select id="idProof" class="select-full">
+                            <option value="">Select ID Proof</option>
+                            <option>Aadhaar Card</option>
+                            <option>PAN Card</option>
+                            <option>Passport</option>
+                            <option>Voter ID</option>
+                            <option>Driving Licence</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ID Proof Number -->
+                <div class="form-row form-row-full">
+                    <label class="field-label">ID Proof Number</label>
+                    <div class="field-input">
+                        <input type="text" id="idProofNumber" class="input-full">
+                    </div>
+                </div>
+
+                <!-- Name of Parent/Guardian -->
+                <div class="form-row form-row-full">
+                    <label class="field-label">Name of Parent/Guardian</label>
+                    <div class="field-input">
+                        <input type="text" id="guardianName" class="input-full">
+                        <p class="hint-text">Parent/Guardian name can be maximum of length 50 characters and not contain special characters except ), hyphen (-) and blank space</p>
+                    </div>
+                </div>
+
+                <!-- Country of Residence of Parent/Guardian -->
+                <div class="form-row">
+                    <label class="field-label">Country of Residence of Parent/Guardian</label>
+                    <div class="field-input radio-group">
+                        <label class="radio-label"><input type="radio" name="guardianCountry" value="India"> India</label>
+                        <label class="radio-label"><input type="radio" name="guardianCountry" value="Other"> Other</label>
+                    </div>
+                </div>
+
+                <!-- Mobile Number of Parent/Guardian -->
+                <div class="form-row">
+                    <label class="field-label">Mobile number of Parent/Guardian</label>
+                    <div class="field-input mobile-group">
+                        <input type="text" id="guardianMobileCode" class="input-code" placeholder="">
+                        <input type="text" id="guardianMobile" class="input-mobile" placeholder="">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="submit-row">
+                    <button type="submit" form="personalDetailsForm" id="submitBtn" class="btn-submit">
+                        <span class="btn-text">Save &amp; Continue</span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div id="successOverlay" class="success-overlay">
+        <div class="success-card">
+            <!-- Confetti dots -->
+            <div class="confetti-wrap" id="confettiWrap"></div>
+
+            <!-- Animated check -->
+            <div class="check-circle">
+                <svg class="check-svg" viewBox="0 0 52 52">
+                    <circle class="check-circle-ring" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="check-tick" fill="none" d="M14 27 l8 8 l16-16"/>
+                </svg>
+            </div>
+
+            <h2 class="success-title">Form Submitted!</h2>
+            <p class="success-sub">Your personal details have been saved successfully.<br>You may proceed to the next step.</p>
+
+            <div class="success-ref">
+                <span class="ref-label">Reference ID</span>
+                <span class="ref-value" id="refId"></span>
+            </div>
+
+            <button class="btn-done" id="btnDone">Go to Dashboard &rarr;</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
